@@ -8,8 +8,11 @@ function sleep(ms) {
 }
 
 async function closeDistractions() {
-    console.log("Hide the sidebar");
-    await vscode.commands.executeCommand("workbench.action.closeSidebar");
+    // Set openOnce.hideSidebar to false to keep the file explorer visible
+    if (vscode.workspace.getConfiguration().get("openOnce.hideSidebar", true)) {
+        console.log("Hide the sidebar");
+        await vscode.commands.executeCommand("workbench.action.closeSidebar");
+    }
 
     console.log("Close all other editors");
     await vscode.commands.executeCommand("workbench.action.closeAllEditors");

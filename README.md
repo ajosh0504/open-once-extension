@@ -11,7 +11,7 @@ The list of files is controlled directly from your `settings.json` file.
 - Works with Jupyter notebooks (if the Jupyter extension is installed).
 - Listens for changes to your `settings.json` and reopens the updated files automatically.
 - Closes all other editors to keep the workspace focused.
-- Hides sidebars for a clean, distraction-free setup.
+- Hides the sidebar for a clean, distraction-free setup (optional).
 - Simple configuration – no extra commands required.
 
 ## Configuration
@@ -28,6 +28,16 @@ Add an `openOnce.files` entry to your user or workspace `settings.json`:
 ```
 
 The extension will automatically open these files when your editor starts (and whenever the list changes).
+
+By default, the extension hides the sidebar before it opens the files. To keep the file explorer visible, set `openOnce.hideSidebar` to `false`:
+
+```json
+{
+  "openOnce.hideSidebar": false
+}
+```
+
+With `"explorer.autoReveal": true`, the explorer also expands to the opened file.
 
 ## Notes
 

@@ -3,10 +3,28 @@
   "displayName": "Open Once Extension",
   "description": "Opens specified files from settings.json, hides the sidebar, and reacts to changes",
   "author": "Stanimira Vlaeva <stanimira.vlaeva@mongodb.com>",
-  "version": "0.0.10",
+  "version": "0.0.11",
   "engines": { "vscode": "^1.50.0" },
   "activationEvents": ["onStartupFinished"],
   "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Open Once",
+      "properties": {
+        "openOnce.files": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Files to open on startup, relative to the workspace folder or absolute."
+        },
+        "openOnce.hideSidebar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hide the sidebar before opening the files."
+        }
+      }
+    }
+  },
   "categories": ["Other"],
   "repository": {
     "type": "git",
